@@ -1,0 +1,37 @@
+CO DODELAT – HW01 (stav k 4. 11. 2026, deadline 8. 11. 2026 23:59)
+
+Hotovo v notebooku: kroky 1–8 + Conclusion. Cely notebook probehl bez chyb (kopie, ~5 min, ~4.4 GB RAM).
+Vystupy v ulozenem notebooku ale NEJSOU aktualni -> nutne spustit Run All a ulozit.
+
+1) KROK 8 – opravit parser (bunka s def parse_dimensions, NotebookEdit / rucne):
+   a) WEIGHT regex maze i radek "Overall (wt. confirmed): ..." -> nahradit za:
+      WEIGHT = re.compile(r'\b(?:Wt|Weight)\b\.?\s*(?:of [^\d;]*)?\d[^;\r\n]*', re.I)
+   b) v measurement_groups: pri nesouladu cm vs. palce nevracet "inch", ale mensi z obou:
+      return [min(metric[0], inch[0], key=max)]
+      (duvod: "9168 in." misto 9/16 a "121.9 m" misto cm – chybna hodnota je vzdy ta vetsi)
+   c) znovu spustit a zkontrolovat tabulku "largest objects" (Kaftan 5305 in., Flounce 1934 in.
+      jsou chyby ve zdroji – jen okomentovat jako outliery).
+
+2) DOPSAT MARKDOWN se zjistenimi (bunky s textem "_(filled in after the run)_"):
+   - Findings – Medium: 68 273 retezcu -> 859 termu; KNN (predikce Department) accuracy
+     0.752 -> 0.809, macro F1 0.576 -> 0.624; 3 843 objektu bez termu ('[no medium available]' = NA).
+   - Findings – dimensions: ~99.5 % popisu rozparsovano, shoda cm vs. palce 99.1 %,
+     typicke velikosti (mince 2 cm, obraz ~71x69 cm) jsou realisticke; zbyvajici: bez jednotek,
+     "Dimensions unrecorded", rozsahy.
+   - Zkontrolovat cisla v Conclusion (krok 7 a 8) po finalnim behu.
+
+3) PRED ODEVZDANIM:
+   - Ve VS Code: File: Revert File -> Restart kernel -> Run All -> Save (vystupy musi byt v notebooku!).
+   - Precist vsechny Markdown komentare, overit, ze cisla sedi s vystupy.
+   - Data: notebook cte MetObjects_bigger.csv – bud prejmenovat na MetObjects.csv a upravit cestu,
+     nebo v kroku 1 jasne napsat, ktera verze se pouzila (uz tam je).
+   - Commit + push.
+
+4) PAK – iterativne prochazet kroky a zlepsovat (napady):
+   - krok 2: lemmatizace Object Name (nltk), prevod `&`->`and` i bez mezer
+   - krok 5: citlivost prahu (0.1 %, 20 objektu) u hustotni metody
+   - krok 6: imputace i jinych sloupcu (napr. AccessionYear z Object Number – 172 radku)
+   - krok 7: hlavni slova slozenych termu, TF-IDF vahy misto 0/1, Jaccard vzdalenost
+   - krok 8: jednotky bez oznaceni ("2.5 x 11.1 x 9.4"), ft. + in.
+
+POZOR: VS Code drzi notebook v pameti – pred ulozenim vzdy "Revert File", jinak prepise zmeny na disku.
