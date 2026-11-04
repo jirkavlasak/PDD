@@ -1,0 +1,39 @@
+# --- Data (MetObjects.csv has ~300 MB, GitHub limit is 100 MB per file) ---
+*.csv
+*.csv.gz
+*.zip
+*.parquet
+*.feather
+*.pkl
+*.pickle
+data/
+
+# --- Tutorials from the lectures (not part of this repository) ---
+/01/
+
+# --- Jupyter ---
+.ipynb_checkpoints/
+*/.ipynb_checkpoints/*
+.virtual_documents/
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# --- Environments ---
+.venv/
+venv/
+env/
+.env
+
+# --- Editors / OS ---
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+*:Zone.Identifier

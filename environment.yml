@@ -1,0 +1,15 @@
+name: pdd
+channels: [conda-forge]
+dependencies:
+  - python=3.12
+  - numpy
+  - pandas
+  - scipy
+  - matplotlib
+  - seaborn
+  - scikit-learn
+  - pyarrow
+  - missingno
+  - rapidfuzz
+  - ipykernel
+  - jupyterlab
